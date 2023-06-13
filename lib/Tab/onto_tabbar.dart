@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Asset/onto_assetsPage_vc.dart';
+import 'package:onto/Dapp/onto_dapp_list_page.dart';
 import 'package:onto/Market/onto_market_vc.dart';
 
 List<Widget> pages = [
   const ONTOAssetPageVC(),
   const ONTOMarketVC(),
+  const ONTODappListPage(),
 ];
 
 class ONTOTaBar extends StatefulWidget {
@@ -34,7 +36,8 @@ class _MyWidgetState extends State<ONTOTaBar> {
       bottomNavigationBar: BottomNavigationBar(
         items: [
           _bottomItem("Assets", Icons.home, 0),
-          _bottomItem("Market", Icons.favorite, 1)
+          _bottomItem("Market", Icons.favorite, 1),
+          _bottomItem("Dapp", Icons.face, 2)
         ],
         backgroundColor: Colors.white,
         selectedItemColor: Colors.red,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Tab/onto_tabbar.dart';
+import 'package:onto/Utils/onto_appTheme.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'Account/onto_importAccountVC.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,9 +17,11 @@ class MyApp extends StatelessWidget {
     YHSizeFit.initlize();
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ONTOTheme.normalTheme,
+      darkTheme: ONTOTheme.darkTheme,
+      routes: {
+        "ontoimportAccount": (ctx) => const ONTOImportAccountVC(),
+      },
       home: const MyHomePage(),
     );
   }

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'package:onto/Account/onto_importAccountVC.dart';
 
 class ONTOAssetsTopView extends StatelessWidget {
   const ONTOAssetsTopView({Key? key}) : super(key: key);
@@ -19,6 +20,14 @@ class ONTOAssetsTopView extends StatelessWidget {
           GestureDetector(
             onTap: () {
               print('点击头像');
+
+              // Navigator.of(context).pushNamed("ontoimportAccount");
+              // Navigator.pushNamed(context, "ontoimportAccount");
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) {
+                    return ONTOImportAccountVC();
+                  },
+                  fullscreenDialog: true));
             },
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),

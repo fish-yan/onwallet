@@ -11,43 +11,61 @@ class ONTODappListPage extends StatefulWidget {
 
 class ONTODappListState extends State<ONTODappListPage> {
   final pageController = PageController();
+  final searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "DAPP",
-        ),
+        title: const Text("DAPP"),
+        actions: [
+          Container(
+            width: 150,
+            margin: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: const Color(0xfff8f8f8),
+            ),
+            child: TextField(
+              controller: searchController,
+              textAlign: TextAlign.center,
+              decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search, size: 30,),
+                  border: InputBorder.none, 
+                  hintText: "Search",
+                  isDense: true,
+                  contentPadding: EdgeInsets.all(6)
+                ),
+            ),
+          ),
+        ],
         centerTitle: false,
       ),
       body: SafeArea(
-        child: Container(
-          color: Colors.white,
-          child: Column(
-            children: [
-              Container(
-                margin: const EdgeInsets.all(10),
-                width: MediaQuery.sizeOf(context).width - 20,
-                height: 156 / 335 * (MediaQuery.sizeOf(context).width - 20),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: PageView(
-                    controller: pageController,
-                    children: [
-                      Image.asset(
-                        "assets/images/dapp_list_banner1.png",
-                        fit: BoxFit.fitWidth,
-                      ),
-                      Image.asset(
-                        "assets/images/dapp_list_banner1.png",
-                        fit: BoxFit.fitWidth,
-                      ),
-                    ],
-                  ),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              color: Colors.white,
+              width: MediaQuery.sizeOf(context).width,
+              height: 156 / 335 * (MediaQuery.sizeOf(context).width),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: PageView(
+                  controller: pageController,
+                  children: [
+                    Image.asset(
+                      "assets/images/dapp_list_banner1.png",
+                      fit: BoxFit.fitWidth,
+                    ),
+                    Image.asset(
+                      "assets/images/dapp_list_banner1.png",
+                      fit: BoxFit.fitWidth,
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

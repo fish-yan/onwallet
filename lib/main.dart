@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Tab/onto_tabbar.dart';
+import 'package:onto/Utils/onto_appTheme.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'Account/onto_importAccountVC.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,26 +16,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     YHSizeFit.initlize();
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.red,
-          elevation: 0,
-        )
-      ),
-      home: const MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({Key? key}) : super(key: key);
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
       title: 'ONTO Wallet',
-      home: ONTOTaBar(),
+      theme: ONTOTheme.normalTheme,
+      darkTheme: ONTOTheme.darkTheme,
+      routes: {
+        "ontoimportAccount": (ctx) => const ONTOImportAccountVC(),
+      },
+      home: const ONTOTaBar(),
     );
   }
 }

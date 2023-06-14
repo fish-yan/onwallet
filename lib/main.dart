@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:onto/Tab/onto_tabbar.dart';
 import 'package:onto/Utils/onto_appTheme.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
-import 'Account/onto_importAccountVC.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,9 +18,7 @@ class MyApp extends StatelessWidget {
       title: 'ONTO Wallet',
       theme: ONTOTheme.normalTheme,
       darkTheme: ONTOTheme.darkTheme,
-      routes: {
-        "ontoimportAccount": (ctx) => const ONTOImportAccountVC(),
-      },
+      routes: AppRoute.routes,
       home: const ONTOTaBar(),
     );
   }

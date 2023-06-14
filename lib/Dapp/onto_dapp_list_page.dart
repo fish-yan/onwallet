@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:onto/Dapp/onto_dapp_list_item.dart';
+import 'package:onto/Dapp/onto_dapp_list_section_view.dart';
 
 class ONTODappListPage extends StatefulWidget {
   const ONTODappListPage({super.key});
@@ -19,7 +21,7 @@ class ONTODappListState extends State<ONTODappListPage> {
         title: const Text("DAPP"),
         actions: [
           Container(
-            width: 150,
+            width: 120,
             margin: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
@@ -29,7 +31,7 @@ class ONTODappListState extends State<ONTODappListPage> {
               controller: searchController,
               textAlign: TextAlign.center,
               decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.search, size: 30,),
+                  prefixIcon: Icon(Icons.search, size: 30),
                   border: InputBorder.none, 
                   hintText: "Search",
                   isDense: true,
@@ -41,13 +43,12 @@ class ONTODappListState extends State<ONTODappListPage> {
         centerTitle: false,
       ),
       body: SafeArea(
-        child: Column(
+        child: ListView(
           children: [
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               color: Colors.white,
-              width: MediaQuery.sizeOf(context).width,
-              height: 156 / 335 * (MediaQuery.sizeOf(context).width),
+              height: 156 / 335 * (MediaQuery.sizeOf(context).width - 40) + 20,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: PageView(
@@ -65,6 +66,28 @@ class ONTODappListState extends State<ONTODappListPage> {
                 ),
               ),
             ),
+            ONTODappListSectionView(title: "Recently used", onPressedAll: () => {
+
+            }),
+            const SizedBox(height: 10),
+            ONTODappListSectionView(title: "Recommended", onPressedAll: () => {
+
+            }),
+            const SizedBox(height: 10),
+            Container(
+              color: Colors.white,
+              padding: const EdgeInsets.all(20),
+              child: ListView.separated(
+                itemCount: 20,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                separatorBuilder: (context, index) => const Divider(height: 1,),
+                itemBuilder: (context, index) {
+                  return ONTODappListItem();
+                },
+                
+              ),
+            )
           ],
         ),
       ),

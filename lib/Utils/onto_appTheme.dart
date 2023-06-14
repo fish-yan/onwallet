@@ -16,6 +16,7 @@ class ONTOTheme {
       appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white,
           elevation: 0,
+          iconTheme: IconThemeData(color: Colors.black),
           titleTextStyle: TextStyle(
               color: Colors.black, fontWeight: FontWeight.bold, fontSize: 28)),
       colorScheme: const ColorScheme.light().copyWith(
@@ -32,8 +33,9 @@ class ONTOTheme {
   static const Color darkTextColors = Colors.green;
   static final ThemeData darkTheme = ThemeData(
       appBarTheme: const AppBarTheme(
-          backgroundColor:Color(0xff171717),
+          backgroundColor: Color(0xff171717),
           elevation: 0,
+          iconTheme: IconThemeData(color: Colors.white),
           titleTextStyle: TextStyle(
               color: Colors.white, fontWeight: FontWeight.bold, fontSize: 28)),
       colorScheme: const ColorScheme.dark().copyWith(
@@ -46,6 +48,6 @@ class ONTOTheme {
 
 class AppRoute {
   static final routes = {
-    "ontoimportAccount": (ctx) => const ONTOImportAccountVC(),
+    ONTOImportAccountVC.accountRoute: (ctx) => const ONTOImportAccountVC(),
   };
 }

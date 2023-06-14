@@ -18,7 +18,8 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Import Account"),
+        title: const Text("Import Account"),
+        iconTheme: const IconThemeData(color: Colors.black),
       ),
       body: Column(
         children: [
@@ -32,6 +33,7 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
 
   Widget _tipText() {
     return Container(
+      padding: const EdgeInsets.only(left: 16, right: 16, top: 8, bottom: 8),
       color: Colors.white,
       child: const Text(
         "Import ONT ID digital identity Wallet UI Success",
@@ -49,7 +51,10 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
       child: Center(
         child: TextButton(
           onPressed: nextAction,
-          child: Text("Next"),
+          child: Text(
+            "Next",
+            style: TextStyle(color: Colors.white),
+          ),
           style: ButtonStyle(
             fixedSize: MaterialStateProperty.all(Size(300, 48)),
             backgroundColor: MaterialStateProperty.resolveWith<Color>(

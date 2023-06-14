@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:onto/Asset/view/onto_assets_topView.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import '../Account/onto_importAccountVC.dart';
 import 'onto_assets_vc.dart';
 
 class ONTOAssetPageVC extends StatefulWidget {
@@ -12,51 +12,172 @@ class ONTOAssetPageVC extends StatefulWidget {
 
 class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
     with TickerProviderStateMixin {
-  TabController? _controller;
   var tabs = ["Assets", "NFT"];
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    _controller = TabController(length: tabs.length, vsync: this);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
+    return DefaultTabController(
+        length: tabs.length,
+        child: Scaffold(
+          body: NestedScrollView(
+              headerSliverBuilder: (context, bool) {
+                return [
+                  SliverAppBar(
+                      expandedHeight: 200.0,
+                      floating: true,
+                      pinned: true,
+                      leading: _leading(context),
+                      actions: _actions(context),
+                      flexibleSpace: FlexibleSpaceBar(
+                          centerTitle: true,
+                          background: Container(
+                            color: Colors.white,
+                            alignment: Alignment.bottomCenter,
+                            child: _balanceWidget(),
+                          ))),
+                  SliverPersistentHeader(
+                    delegate: SliverTabBarDelegate(
+                      TabBar(
+                        tabs: tabs.map((f) => Tab(text: f)).toList(),
+                        indicatorColor: Colors.red,
+                        indicatorSize: TabBarIndicatorSize.label,
+                        unselectedLabelColor: Colors.black,
+                        labelColor: Colors.red,
+                        labelPadding:
+                            const EdgeInsets.only(left: 30, right: 30),
+                      ),
+                    ),
+                    pinned: true,
+                  ),
+                ];
+              },
+              body: TabBarView(
+                children: tabs.map((e) => ONTOAssetVC(e)).toList(),
+              )),
+        ));
+  }
+
+  Container _balanceWidget() {
+    return Container(
+      decoration: BoxDecoration(
+          color: const Color.fromRGBO(248, 248, 248, 1),
+          borderRadius: BorderRadius.circular(10)),
+      height: 130,
+      alignment: Alignment.bottomCenter,
+      width: YHSizeFit.screenWidth - 30,
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          ONTOAssetsTopView(),
-          Container(
-            height: 40,
-            color: Colors.white,
-            child: _tabBar(),
+          Padding(
+            padding: EdgeInsets.only(left: 12),
+            child: Text(
+              'Total Assets',
+              style:
+                  TextStyle(color: Color.fromRGBO(0, 0, 0, 0.3), fontSize: 14),
+            ),
           ),
-          Flexible(
-              child: TabBarView(
-            controller: _controller,
-            children: tabs.map((e) => ONTOAssetVC(e)).toList(),
-          ))
+          Padding(
+            padding: EdgeInsets.only(left: 12),
+            child: Row(
+              textBaseline: TextBaseline.ideographic,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              children: [
+                Text(
+                  '88.432',
+                  style: TextStyle(
+                      color: Colors.black,
+                      fontFamily: "Poppins-SemiBold",
+                      fontSize: 26),
+                ),
+                SizedBox(
+                  width: 6,
+                ),
+                Text(
+                  'USD',
+                  style: TextStyle(color: Colors.black, fontSize: 14),
+                )
+              ],
+            ),
+          )
         ],
       ),
     );
   }
 
-  _tabBar() {
-    return TabBar(
-      onTap: (index) {},
-      indicatorColor: Colors.redAccent,
-      indicatorSize: TabBarIndicatorSize.label,
-      controller: _controller,
-      isScrollable: true,
-      tabs: tabs.map<Tab>((e) {
-        return Tab(
-            child: Text(
-          e,
-          style: const TextStyle(fontSize: 18, color: Colors.black87),
-        ));
-      }).toList(),
+  ///左边头像
+  SizedBox _leading(BuildContext context) {
+    return SizedBox(
+      child: Center(
+        child: GestureDetector(
+          onTap: () {
+            print('点击头像');
+            // Navigator.of(context).pushNamed("ontoimportAccount");
+            // Navigator.pushNamed(context, "ontoimportAccount");
+            Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) {
+                  return const ONTOImportAccountVC();
+                },
+                fullscreenDialog: true));
+          },
+          child: const CircleAvatar(
+            radius: 20,
+            backgroundImage: AssetImage("assets/images/avatar.png"),
+          ),
+        ),
+      ),
     );
   }
+
+  List<Widget> _actions(BuildContext context) {
+    return [
+      const Icon(
+        Icons.scanner_sharp,
+        color: Colors.black,
+      ),
+      const SizedBox(
+        width: 14,
+      ),
+      const Icon(
+        Icons.favorite,
+        color: Colors.black,
+      ),
+      const SizedBox(
+        width: 16,
+      ),
+    ];
+  }
+}
+
+class SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
+  final TabBar widget;
+
+  const SliverTabBarDelegate(
+    this.widget,
+  ) : assert(widget != null);
+
+  @override
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return Container(
+      color: Colors.white,
+      child: widget,
+    );
+  }
+
+  @override
+  bool shouldRebuild(SliverTabBarDelegate oldDelegate) {
+    return false;
+  }
+
+  @override
+  double get maxExtent => widget.preferredSize.height;
+
+  @override
+  double get minExtent => widget.preferredSize.height;
 }

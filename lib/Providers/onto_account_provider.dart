@@ -58,6 +58,7 @@ class ONTOAccountProvider extends ChangeNotifier {
     });
 
     showToast('导入成功');
+
     // 发送原生币
     // EtherAmount gasprice = await client.getGasPrice();
     // print('gasprice ${gasprice.getInWei}');

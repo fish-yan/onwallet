@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onto/Account/onto_account_provider.dart';
+import 'package:onto/Providers/onto_account_provider.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
 import 'package:provider/provider.dart';
 
@@ -41,17 +41,15 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
       padding: const EdgeInsets.only(left: 16, right: 16, top: 8, bottom: 8),
       child: const Text(
         "Import ONT ID digital identity Wallet UI Success",
-        style: TextStyle(
-            fontSize: 20, color: Colors.black, fontFamily: 'Poppins-SemiBold'),
+        style: TextStyle(fontSize: 20, fontFamily: 'Poppins-SemiBold'),
       ),
     );
   }
 
-  Container _bottomNex(BuildContext context) {
-    return Container(
+  SizedBox _bottomNex(BuildContext context) {
+    return SizedBox(
       height: 150,
       width: YHSizeFit.screenWidth,
-      color: Colors.white,
       child: Center(
         child: Consumer<ONTOAccountProvider>(
           builder: (context, value, child) {

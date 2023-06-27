@@ -37,7 +37,6 @@ class ThemeProvider extends ChangeNotifier {
 
   ///设置主题
   void setTheme(ThemeMode themeMode) {
-    print('模式名字 ${themeMode.name}');
     ONTOCache.getInstance().setString(themeCache, themeMode.name);
     notifyListeners();
   }

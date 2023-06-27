@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onto/Utils/onto_common.dart';
 
 class ONTOAssetVC extends StatefulWidget {
   final String name;
@@ -23,6 +24,9 @@ class _ONTOAssetVCState extends State<ONTOAssetVC>
         itemExtent: 60,
         itemBuilder: (context, index) {
           return ListTile(
+            onTap: () {
+              showToast('币种详情');
+            },
             leading: Container(
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),

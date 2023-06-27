@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/foundation.dart';
+import 'package:onto/Asset/onto_asset_detail_page.dart';
 import '../Account/onto_importAccountVC.dart';
 
 ///用作模式切换
@@ -26,6 +27,7 @@ const MaterialColor themewhite = MaterialColor(
 class AppRoute {
   static final routes = {
     ONTOImportAccountVC.accountRoute: (ctx) => const ONTOImportAccountVC(),
+    ONTOAssetDetailPage.assetDetailPage: (ctx) => ONTOAssetDetailPage(),
   };
 }
 

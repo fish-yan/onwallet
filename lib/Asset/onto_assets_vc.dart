@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onto/Utils/onto_common.dart';
+import 'package:onto/Asset/onto_asset_detail_page.dart';
 
 class ONTOAssetVC extends StatefulWidget {
   final String name;
@@ -25,7 +25,8 @@ class _ONTOAssetVCState extends State<ONTOAssetVC>
         itemBuilder: (context, index) {
           return ListTile(
             onTap: () {
-              showToast('币种详情');
+              Navigator.of(context)
+                  .pushNamed(ONTOAssetDetailPage.assetDetailPage);
             },
             leading: Container(
                 decoration: BoxDecoration(

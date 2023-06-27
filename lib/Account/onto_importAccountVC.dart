@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:onto/Account/onto_account_provider.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'package:provider/provider.dart';
 
 class ONTOImportAccountVC extends StatefulWidget {
   static const accountRoute = "ontoimportAccount";
@@ -21,12 +23,15 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
         title: const Text("Import Account"),
         iconTheme: const IconThemeData(color: Colors.black),
       ),
-      body: Column(
-        children: [
-          _tipText(),
-          _centerInfo(),
-          _bottomNex(),
-        ],
+      body: ChangeNotifierProvider(
+        create: (context) => ONTOAccountProvider(),
+        child: Column(
+          children: [
+            _tipText(),
+            _centerInfo(context),
+            _bottomNex(context),
+          ],
+        ),
       ),
     );
   }
@@ -34,7 +39,6 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
   Widget _tipText() {
     return Container(
       padding: const EdgeInsets.only(left: 16, right: 16, top: 8, bottom: 8),
-      color: Colors.white,
       child: const Text(
         "Import ONT ID digital identity Wallet UI Success",
         style: TextStyle(
@@ -43,63 +47,77 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
     );
   }
 
-  Container _bottomNex() {
+  Container _bottomNex(BuildContext context) {
     return Container(
       height: 150,
       width: YHSizeFit.screenWidth,
       color: Colors.white,
       child: Center(
-        child: TextButton(
-          onPressed: nextAction,
-          child: Text(
-            "Next",
-            style: TextStyle(color: Colors.white),
-          ),
-          style: ButtonStyle(
-            fixedSize: MaterialStateProperty.all(Size(300, 48)),
-            backgroundColor: MaterialStateProperty.resolveWith<Color>(
-              (Set<MaterialState> states) {
-                if (states.contains(MaterialState.pressed)) {
-                  return Colors.black.withOpacity(0.5);
-                }
-                return Colors.black;
-              },
-            ),
-          ),
+        child: Consumer<ONTOAccountProvider>(
+          builder: (context, value, child) {
+            return TextButton(
+              onPressed: value.nextAction,
+              style: ButtonStyle(
+                fixedSize: MaterialStateProperty.all(const Size(300, 48)),
+                backgroundColor: MaterialStateProperty.resolveWith<Color>(
+                  (Set<MaterialState> states) {
+                    if (states.contains(MaterialState.pressed)) {
+                      return Colors.black.withOpacity(0.5);
+                    }
+                    return value.enableNext
+                        ? Colors.black
+                        : Colors.black.withOpacity(0.3);
+                  },
+                ),
+              ),
+              child: Text(
+                value.btnText,
+                style: const TextStyle(color: Colors.white),
+              ),
+            );
+          },
         ),
       ),
     );
   }
 
-  Expanded _centerInfo() {
+  Expanded _centerInfo(BuildContext context) {
     return Expanded(
         child: Container(
       decoration: const BoxDecoration(
           color: Color.fromARGB(1, 248, 248, 248),
           borderRadius: BorderRadius.horizontal(
               left: Radius.circular(20), right: Radius.circular(20))),
-      child: ListView(
-        children: [_mnemonic(), _nameWidget(), _passwordWidget()],
+      child: Consumer<ONTOAccountProvider>(
+        builder: (context, value, child) {
+          return ListView(
+            children: [
+              _mnemonic(value),
+              _nameWidget(value),
+              _passwordWidget(value)
+            ],
+          );
+        },
       ),
     ));
   }
 
-  Widget _mnemonic() {
+  Widget _mnemonic(ONTOAccountProvider provider) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16, top: 12),
       child: Container(
         decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(width: 1, color: Color.fromRGBO(0, 0, 0, 0.3)),
+            border:
+                Border.all(width: 1, color: const Color.fromRGBO(0, 0, 0, 0.3)),
             borderRadius: BorderRadius.circular(6)),
         child: TextField(
           maxLines: 6,
+          controller: provider.mnemonicVC,
           onChanged: (value) {
-            setState(() {
-              mnemoic = value;
-            });
+            provider.changeStaus();
           },
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
               hintText: 'Please Enter mnemonic',
               border: InputBorder.none,
               contentPadding: EdgeInsets.only(left: 6, right: 6, top: 6)),
@@ -108,15 +126,14 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
     );
   }
 
-  Widget _nameWidget() {
+  Widget _nameWidget(ONTOAccountProvider provider) {
     return Padding(
-      padding: EdgeInsets.only(left: 16, right: 16, top: 20),
+      padding: const EdgeInsets.only(left: 16, right: 16, top: 20),
       child: TextField(
         maxLines: 1,
+        controller: provider.userNameVC,
         onChanged: (value) {
-          setState(() {
-            name = value;
-          });
+          provider.changeStaus();
         },
         decoration: const InputDecoration(
             fillColor: Colors.white,
@@ -141,15 +158,14 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
     );
   }
 
-  Widget _passwordWidget() {
+  Widget _passwordWidget(ONTOAccountProvider provider) {
     return Padding(
-      padding: EdgeInsets.only(left: 16, right: 16, top: 20),
+      padding: const EdgeInsets.only(left: 16, right: 16, top: 20),
       child: TextField(
         maxLines: 1,
+        controller: provider.passwordVC,
         onChanged: (value) {
-          setState(() {
-            password = value;
-          });
+          provider.changeStaus();
         },
         decoration: const InputDecoration(
             fillColor: Colors.white,

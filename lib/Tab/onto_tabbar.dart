@@ -39,8 +39,6 @@ class _MyWidgetState extends State<ONTOTaBar> {
           _bottomItem("Market", Icons.favorite, 1),
           _bottomItem("Dapp", Icons.face, 2)
         ],
-        backgroundColor: Colors.white,
-        selectedItemColor: Colors.red,
         currentIndex: currentIndex,
         type: BottomNavigationBarType.fixed,
         onTap: (index) {

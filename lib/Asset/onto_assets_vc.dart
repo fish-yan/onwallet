@@ -16,7 +16,7 @@ class _ONTOAssetVCState extends State<ONTOAssetVC>
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-        padding: EdgeInsets.only(top: 0),
+        padding: const EdgeInsets.only(top: 0),
         shrinkWrap: false,
         physics: const ScrollPhysics(),
         itemCount: 30,
@@ -41,17 +41,19 @@ class _ONTOAssetVCState extends State<ONTOAssetVC>
                       ),
                     ),
                     const Positioned(
+                      bottom: 0,
+                      right: 0,
                       child: Icon(
                         Icons.favorite,
                         color: Colors.amber,
                         size: 18,
                       ),
-                      bottom: 0,
-                      right: 0,
                     )
                   ],
                 )),
-            title: Text(widget.name),
+            title: Text(
+              widget.name,
+            ),
           );
         });
   }

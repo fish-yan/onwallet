@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:onto/Providers/theme_provider.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'package:provider/provider.dart';
 import '../Account/onto_importAccountVC.dart';
 import 'onto_assets_vc.dart';
 
@@ -36,7 +38,6 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
                       flexibleSpace: FlexibleSpaceBar(
                           centerTitle: true,
                           background: Container(
-                            color: Colors.white,
                             alignment: Alignment.bottomCenter,
                             child: _balanceWidget(),
                           ))),
@@ -135,17 +136,33 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
   }
 
   List<Widget> _actions(BuildContext context) {
+    bool isDark = context.watch<ThemeProvider>().isDarkModel();
+    Color iconColor = isDark ? Colors.red : Colors.black;
     return [
-      const Icon(
-        Icons.scanner_sharp,
-        color: Colors.black,
+      GestureDetector(
+        onTap: () {
+          print('模式切换');
+          context.read<ThemeProvider>().setTheme(ThemeMode.light);
+        },
+        child: Icon(
+          Icons.scanner_sharp,
+          color: iconColor,
+        ),
       ),
       const SizedBox(
         width: 14,
       ),
-      const Icon(
-        Icons.favorite,
-        color: Colors.black,
+      GestureDetector(
+        onTap: () {
+          print('模式切换');
+          context.read<ThemeProvider>().setTheme(ThemeMode.dark);
+        },
+        child: GestureDetector(
+          child: Icon(
+            Icons.favorite,
+            color: iconColor,
+          ),
+        ),
       ),
       const SizedBox(
         width: 16,
@@ -159,7 +176,7 @@ class SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
 
   const SliverTabBarDelegate(
     this.widget,
-  ) : assert(widget != null);
+  );
 
   @override
   Widget build(

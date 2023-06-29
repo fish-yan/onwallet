@@ -3,8 +3,13 @@ import 'package:flutter/material.dart';
 class ONTOBtn extends StatelessWidget {
   final String title;
   final bool enable;
+  final Color backgroundColor;
   final VoidCallback? onPressed;
-  const ONTOBtn(this.title, {Key? key, this.enable = false, this.onPressed})
+  const ONTOBtn(this.title,
+      {Key? key,
+      this.enable = false,
+      this.onPressed,
+      this.backgroundColor = Colors.blue})
       : super(key: key);
 
   @override
@@ -12,7 +17,7 @@ class ONTOBtn extends StatelessWidget {
     return MaterialButton(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       disabledColor: Colors.grey,
-      color: Colors.blue,
+      color: backgroundColor,
       height: 45,
       //这个点击方法控制着是不是disable
       onPressed: enable ? onPressed : null,

@@ -52,9 +52,8 @@ class ThemeProvider extends ChangeNotifier {
               : const IconThemeData(color: Colors.black),
           titleTextStyle: TextStyle(
               color: isDart ? Colors.white : Colors.black,
-              fontWeight: FontWeight.bold,
               fontSize: 28,
-              fontFamily: "Poppins-Medium")),
+              fontFamily: "Poppins-SemiBold")),
       // colorScheme: const ColorScheme.dark().copyWith(
       //   background: const Color(0xff171717),
       //   primary: Colors.red,

@@ -1,6 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Cache/onto_cache.dart';
 import 'package:onto/Utils/onto_common.dart';
 import 'package:web3dart/web3dart.dart';
 import 'package:bip39/bip39.dart' as bip39;
@@ -8,31 +9,17 @@ import 'package:bip32/bip32.dart' as bip32;
 import 'package:web3dart/crypto.dart';
 import 'package:http/http.dart';
 
-class ONTOAccountProvider extends ChangeNotifier {
-  TextEditingController mnemonicVC = TextEditingController();
-  TextEditingController passwordVC = TextEditingController();
-  TextEditingController userNameVC = TextEditingController();
+class ONTOEVMProvider {
   bool enableNext = false;
   String btnText = 'Next Action';
   String rpcurl = 'https://rpc.ankr.com/fantom/';
   String mnemonic =
       'choice cousin pink square cloud love tank unfair industry state more front';
 
-  void changeStaus() {
-    if (mnemonicVC.text.isNotEmpty &&
-        passwordVC.text.isNotEmpty &&
-        userNameVC.text.isNotEmpty) {
-      enableNext = true;
-      notifyListeners();
-    } else {
-      enableNext = false;
-      notifyListeners();
-    }
-  }
+  late ONTOWalletModel walletModel;
 
-  nextAction() async {
-    String password = passwordVC.text;
-    String userName = userNameVC.text;
+  creatAccount(String mnemonic, String name, String password) async {
+    String userName = name;
     String seed = bip39.mnemonicToSeedHex(mnemonic);
     print('seed====    $seed');
     var root = bip32.BIP32.fromSeed(hexToBytes(seed));
@@ -57,7 +44,27 @@ class ONTOAccountProvider extends ChangeNotifier {
       print(value.getInWei);
     });
 
-    showToast('导入成功');
+    final chain =
+        ONTOChainModel(chaintype: 'fantom', erctype: 'frc20', chainID: '250')
+            .toJson();
+    List<String> chains = [chain];
+    walletModel = ONTOWalletModel(
+        walletName: userName,
+        evmAddress: address.toString(),
+        mnemonic: mnemonic,
+        keystore: wallet.toJson(),
+        password: password,
+        chains: chains);
+
+    List<String> wallets = [walletModel.toJson()];
+    ONTOCache.getInstance().setStringList('ONTOWallet1', wallets);
+    // ONTOCache.getInstance().setString(wallets.toString(), "ONTOWallet");
+    var walletsV = ONTOCache.getInstance().get("ONTOWallet1");
+
+    print('我的成功 ${walletModel.toJson()}');
+    print('我的hashCode ${walletModel.hashCode}');
+
+    showToast('导入成功 ${walletModel.toJson}');
 
     // 发送原生币
     // EtherAmount gasprice = await client.getGasPrice();

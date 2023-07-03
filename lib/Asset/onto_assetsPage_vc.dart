@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Providers/onto_wallets_provider.dart';
 import 'package:onto/Providers/theme_provider.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
 import 'package:provider/provider.dart';
-import '../Account/onto_importAccountVC.dart';
+import '../Account/onto_import_account_page.dart';
 import 'onto_assets_vc.dart';
 
 class ONTOAssetPageVC extends StatefulWidget {
@@ -23,6 +25,11 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
 
   @override
   Widget build(BuildContext context) {
+    ONTOWalletModel? model = context.watch<ONOTWalletsProvider>().currentwallet;
+    String name = 'ONTOWallet';
+    if (model != null) {
+      name = model.walletName;
+    }
     return DefaultTabController(
         length: tabs.length,
         child: Scaffold(
@@ -33,6 +40,7 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
                       expandedHeight: 200.0,
                       floating: true,
                       pinned: true,
+                      title: Text(name),
                       leading: _leading(context),
                       actions: _actions(context),
                       flexibleSpace: FlexibleSpaceBar(

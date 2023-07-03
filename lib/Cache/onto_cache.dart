@@ -59,6 +59,27 @@ class ONTOCache {
     }
   }
 
+  List<String>? getStringList(String key) {
+    if (prefs != null) {
+      return prefs!.getStringList(key);
+    }
+    return null;
+  }
+
+  int? getInt(String key) {
+    if (prefs != null) {
+      return prefs!.getInt(key);
+    }
+    return null;
+  }
+
+  String? getString(String key) {
+    if (prefs != null) {
+      return prefs!.getString(key);
+    }
+    return null;
+  }
+
   Object? get<T>(String key) {
     if (prefs != null) {
       return prefs!.get(key);

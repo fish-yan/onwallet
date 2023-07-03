@@ -30,8 +30,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     ONTOCache.preInit().then((value) {
-      // ONTOWalletModel? wallet =
-      //     context.read<ONOTWalletsProvider>().getCurrentWallet();
+      context.read<ONOTWalletsProvider>().getCurrentWallet();
     });
   }
 

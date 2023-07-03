@@ -181,7 +181,6 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
   }
 
   checkNextStatus() {
-    print('我的($name) -- ($mnemoic) --($password)');
     setState(() {
       if (mnemoic.isNotEmpty && name.isNotEmpty && password.isNotEmpty) {
         isNextEnable = true;
@@ -189,9 +188,5 @@ class _ONTOImportAccountVCState extends State<ONTOImportAccountVC> {
         isNextEnable = false;
       }
     });
-  }
-
-  nextAction() {
-    print('我的($name) -- ($mnemoic) --($password)');
   }
 }

@@ -13,9 +13,9 @@ import 'package:web3dart/crypto.dart';
 class ONOTWalletsProvider extends ChangeNotifier {
   ONTOWalletModel? currentwallet;
 
-  ONTOWalletModel? getCurrentWallet() {
+  getCurrentWallet() {
     currentwallet = ONTOWalletsaManger().currentwallet;
-    return currentwallet;
+    notifyListeners();
   }
 
   void addChain() {

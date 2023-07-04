@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Account/onto_import_account_page.dart';
+import 'package:onto/Providers/onto_wallets_manager.dart';
 import 'package:onto/Asset/model/onto_home_model.dart';
-import 'package:onto/Asset/onto_asset_net.dart';
 import 'package:onto/Providers/onto_wallets_provider.dart';
 import 'package:onto/Providers/theme_provider.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
 import 'package:provider/provider.dart';
-import '../Account/onto_import_account_page.dart';
 import 'onto_assets_vc.dart';
+import 'view/onto_wallets_select_page.dart';
 
 class ONTOAssetPageVC extends StatefulWidget {
   const ONTOAssetPageVC({Key? key}) : super(key: key);
@@ -23,17 +24,10 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
   @override
   void initState() {
     super.initState();
-    // ONTOWalletModel? model =
-    //     context.read()<ONOTWalletsProvider>().currentwallet;
-    // getListData(model);
   }
 
   @override
   Widget build(BuildContext context) {
-    // if (model != null) {
-    //   name = model.walletName;
-    //   // getListData(model);
-    // }
     return DefaultTabController(
         length: tabs.length,
         child: Scaffold(
@@ -138,11 +132,21 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
             print('点击头像');
             // Navigator.of(context).pushNamed("ontoimportAccount");
             // Navigator.pushNamed(context, "ontoimportAccount");
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) {
-                  return const ONTOImportAccountVC();
-                },
-                fullscreenDialog: true));
+            // Navigator.of(context).push(MaterialPageRoute(
+            //     builder: (context) {
+            //       return const ONTOImportAccountVC();
+            //     },
+            //     fullscreenDialog: true));
+
+            final wallets = ONTOWalletsaManger().wallets;
+            if (wallets.isEmpty) {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) {
+                    return const ONTOImportAccountVC();
+                  },
+                  fullscreenDialog: true));
+            }
+            _showReceiveSheet(context, wallets);
           },
           child: const CircleAvatar(
             radius: 20,
@@ -186,6 +190,20 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
         width: 16,
       ),
     ];
+  }
+
+  Future<dynamic> _showReceiveSheet(
+      BuildContext context, List<ONTOWalletModel> wallets) {
+    return showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return ONTOSelectWalletPage(
+          wallets: wallets,
+        );
+      },
+    );
   }
 }
 

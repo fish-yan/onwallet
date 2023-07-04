@@ -8,6 +8,7 @@ class YHSizeFit {
   static double screenHeight = 0.0;
   static double dpr = 0.0;
   static double statusHeight = 0.0;
+  static double bottomSafeHeight = 0.0;
   static double navbarHeight = 0.0;
 
   static double rpx = 0.0;
@@ -27,7 +28,7 @@ class YHSizeFit {
 
     // 4.状态栏高度
     statusHeight = window.padding.top / dpr;
-
+    bottomSafeHeight = window.padding.bottom / dpr;
     // 5.计算rpx的大小
     rpx = screenWidth / standardSize;
     px = screenWidth / standardSize * 2;

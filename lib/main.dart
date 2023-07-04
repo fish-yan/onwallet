@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Cache/onto_cache.dart';
+import 'package:onto/Custom/onto_btn.dart';
 import 'package:onto/Providers/onto_wallets_provider.dart';
 import 'package:onto/Providers/theme_provider.dart';
 import 'package:onto/Tab/onto_tabbar.dart';
@@ -50,6 +51,23 @@ class _MyAppState extends State<MyApp> {
           home: const ONTOTaBar(),
         );
       },
+    );
+  }
+}
+
+class ONTOGuidePage extends StatelessWidget {
+  const ONTOGuidePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ONTOBtn(
+        '导入钱包',
+        enable: true,
+        onPressed: () {
+          Navigator.of(context).pushReplacementNamed('/MainPage');
+        },
+      ),
     );
   }
 }

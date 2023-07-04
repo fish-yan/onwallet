@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:onto/Asset/model/onto_home_model.dart';
 import 'package:onto/Asset/view/onto_receive_page.dart';
 import 'package:onto/Custom/onto_btn.dart';
 import 'package:onto/Utils/onto_color.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
 
-class ONTOAssetDetailPage extends StatefulWidget {
+class ONTOAssetDetailPage extends StatelessWidget {
   static const assetDetailPage = "assetDetailPage";
   const ONTOAssetDetailPage({super.key});
 
   @override
-  State<ONTOAssetDetailPage> createState() => _ONTOAssetDetailPageState();
-}
-
-class _ONTOAssetDetailPageState extends State<ONTOAssetDetailPage> {
-  @override
   Widget build(BuildContext context) {
+    final ONTOTokenModel tokenModel =
+        ModalRoute.of(context)?.settings.arguments as ONTOTokenModel;
+
     return Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'ONT',
-            style: TextStyle(fontWeight: FontWeight.normal, fontSize: 22),
+          title: Text(
+            tokenModel.token_name.toUpperCase(),
+            style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 22),
           ),
         ),
         body: Builder(builder: (context) {
@@ -46,9 +45,9 @@ class _ONTOAssetDetailPageState extends State<ONTOAssetDetailPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            const Text(
-                              '0.0045',
-                              style: TextStyle(
+                            Text(
+                              tokenModel.amount,
+                              style: const TextStyle(
                                 fontSize: 22,
                               ),
                             ),
@@ -69,7 +68,7 @@ class _ONTOAssetDetailPageState extends State<ONTOAssetDetailPage> {
                                   // Scaffold.of(context).showBottomSheet(
                                   //     (context) => _buildBottomSheet());
 
-                                  _showReceiveSheet(context);
+                                  _showReceiveSheet(context, tokenModel);
                                 }),
                               ],
                             )
@@ -77,11 +76,11 @@ class _ONTOAssetDetailPageState extends State<ONTOAssetDetailPage> {
                         ),
                       ),
                     ),
-                    const Positioned(
+                    Positioned(
                       top: 12,
                       child: CircleAvatar(
                         radius: 40,
-                        backgroundImage: AssetImage("assets/images/avatar.png"),
+                        backgroundImage: NetworkImage(tokenModel.icon),
                       ),
                     ),
                   ]),
@@ -92,13 +91,16 @@ class _ONTOAssetDetailPageState extends State<ONTOAssetDetailPage> {
         }));
   }
 
-  Future<dynamic> _showReceiveSheet(BuildContext context) {
+  Future<dynamic> _showReceiveSheet(
+      BuildContext context, ONTOTokenModel tokenModel) {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
-        return const ONTOReceivePage();
+        return ONTOReceivePage(
+          token: tokenModel,
+        );
       },
     );
   }

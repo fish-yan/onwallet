@@ -10,6 +10,7 @@ List<Widget> pages = [
 ];
 
 class ONTOTaBar extends StatefulWidget {
+  static const String homePage = '/MainPage';
   const ONTOTaBar({Key? key}) : super(key: key);
 
   @override

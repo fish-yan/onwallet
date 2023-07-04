@@ -1,7 +1,11 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/foundation.dart';
 import 'package:onto/Asset/onto_asset_detail_page.dart';
+import 'package:onto/Tab/onto_tabbar.dart';
 import '../Account/onto_import_account_page.dart';
 
 ///用作模式切换
@@ -10,6 +14,7 @@ const String walletsCache = 'ONTOWalletCache3';
 
 class AppRoute {
   static final routes = {
+    ONTOTaBar.homePage: (ctx) => const ONTOTaBar(),
     ONTOImportAccountVC.accountRoute: (ctx) => const ONTOImportAccountVC(),
     ONTOAssetDetailPage.assetDetailPage: (ctx) => const ONTOAssetDetailPage(),
   };
@@ -31,4 +36,11 @@ void showToast(String msg) {
       gravity: ToastGravity.TOP,
       backgroundColor: Colors.black.withOpacity(0.6),
       textColor: Colors.white);
+}
+
+Widget platformIndicator() {
+  return Center(
+      child: Platform.isIOS
+          ? const CircularProgressIndicator()
+          : const CupertinoActivityIndicator());
 }

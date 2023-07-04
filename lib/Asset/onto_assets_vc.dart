@@ -72,7 +72,8 @@ class _buildListTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: () {
-        Navigator.of(context).pushNamed(ONTOAssetDetailPage.assetDetailPage);
+        Navigator.of(context).pushNamed(ONTOAssetDetailPage.assetDetailPage,
+            arguments: tokenModel);
       },
       leading: Container(
           decoration: BoxDecoration(
@@ -83,13 +84,9 @@ class _buildListTitle extends StatelessWidget {
               )),
           child: Stack(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.network(
-                  tokenModel.icon,
-                  width: 40,
-                  height: 40,
-                ),
+              CircleAvatar(
+                radius: 20,
+                backgroundImage: NetworkImage(tokenModel.icon),
               ),
               const Positioned(
                 bottom: 0,

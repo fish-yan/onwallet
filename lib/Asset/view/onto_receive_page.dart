@@ -1,15 +1,19 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:onto/Custom/onto_btn.dart';
-import 'package:onto/Utils/onto_common.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-class ONTOReceivePage extends StatelessWidget {
-  const ONTOReceivePage({
-    super.key,
-  });
+import 'package:onto/Asset/model/onto_home_model.dart';
+import 'package:onto/Custom/onto_btn.dart';
+import 'package:onto/Utils/onto_common.dart';
 
-  final address = '0x67CCaFF28eC1e9d38eC18BA82835b27dB3f215cA';
+class ONTOReceivePage extends StatelessWidget {
+  final ONTOTokenModel token;
+  const ONTOReceivePage({
+    Key? key,
+    required this.token,
+  }) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -28,14 +32,14 @@ class ONTOReceivePage extends StatelessWidget {
             ),
           ),
           QrImageView(
-            data: address,
+            data: token.address,
             version: QrVersions.auto,
             size: 240,
           ),
           Padding(
             padding: const EdgeInsets.only(top: 30, left: 30, right: 16),
             child: Text(
-              address,
+              token.address,
               style: const TextStyle(fontSize: 18),
             ),
           ),
@@ -46,7 +50,7 @@ class ONTOReceivePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _sendBtn('复制', () {
-                Clipboard.setData(ClipboardData(text: address));
+                Clipboard.setData(ClipboardData(text: token.address));
                 showToast('复制成功');
               }),
               const SizedBox(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Asset/model/onto_home_model.dart';
+import 'package:onto/Asset/onto_asset_net.dart';
 import 'package:onto/Providers/onto_wallets_provider.dart';
 import 'package:onto/Providers/theme_provider.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
@@ -21,57 +23,65 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
   @override
   void initState() {
     super.initState();
+    // ONTOWalletModel? model =
+    //     context.read()<ONOTWalletsProvider>().currentwallet;
+    // getListData(model);
   }
 
   @override
   Widget build(BuildContext context) {
-    ONTOWalletModel? model = context.watch<ONOTWalletsProvider>().currentwallet;
-    String name = 'ONTOWallet';
-    if (model != null) {
-      name = model.walletName;
-    }
+    // if (model != null) {
+    //   name = model.walletName;
+    //   // getListData(model);
+    // }
     return DefaultTabController(
         length: tabs.length,
         child: Scaffold(
-          body: NestedScrollView(
-              headerSliverBuilder: (context, bool) {
-                return [
-                  SliverAppBar(
-                      expandedHeight: 200.0,
-                      floating: true,
-                      pinned: true,
-                      title: Text(name),
-                      leading: _leading(context),
-                      actions: _actions(context),
-                      flexibleSpace: FlexibleSpaceBar(
-                          centerTitle: true,
-                          background: Container(
-                            alignment: Alignment.bottomCenter,
-                            child: _balanceWidget(),
-                          ))),
-                  SliverPersistentHeader(
-                    delegate: SliverTabBarDelegate(
-                      TabBar(
-                        tabs: tabs.map((f) => Tab(text: f)).toList(),
-                        indicatorColor: Colors.red,
-                        indicatorSize: TabBarIndicatorSize.label,
-                        unselectedLabelColor: Colors.black,
-                        labelColor: Colors.red,
-                        labelPadding:
-                            const EdgeInsets.only(left: 30, right: 30),
+          body: Consumer<ONOTWalletsProvider>(
+            builder: (context, value, child) {
+              return NestedScrollView(
+                  headerSliverBuilder: (context, bool) {
+                    return [
+                      SliverAppBar(
+                          expandedHeight: 200.0,
+                          floating: true,
+                          pinned: true,
+                          title: Text(
+                              value.currentwallet?.walletName ?? 'Wallet Name'),
+                          leading: _leading(context),
+                          actions: _actions(context),
+                          flexibleSpace: FlexibleSpaceBar(
+                              centerTitle: true,
+                              background: Container(
+                                alignment: Alignment.bottomCenter,
+                                child: _balanceWidget(value.homeModel),
+                              ))),
+                      SliverPersistentHeader(
+                        delegate: SliverTabBarDelegate(
+                          TabBar(
+                            tabs: tabs.map((f) => Tab(text: f)).toList(),
+                            indicatorColor: Colors.red,
+                            indicatorSize: TabBarIndicatorSize.label,
+                            unselectedLabelColor: Colors.black,
+                            labelColor: Colors.red,
+                            labelPadding:
+                                const EdgeInsets.only(left: 30, right: 30),
+                          ),
+                        ),
+                        pinned: true,
                       ),
-                    ),
-                    pinned: true,
-                  ),
-                ];
-              },
-              body: TabBarView(
-                children: tabs.map((e) => ONTOAssetVC(e)).toList(),
-              )),
+                    ];
+                  },
+                  body: TabBarView(
+                    children: tabs.map((e) => ONTOAssetVC(e)).toList(),
+                  ));
+            },
+          ),
         ));
   }
 
-  Container _balanceWidget() {
+  Container _balanceWidget(ONTOHomeModel? homeModel) {
+    Map<String, dynamic>? balance = homeModel?.all_balance;
     return Container(
       decoration: BoxDecoration(
           color: const Color.fromRGBO(248, 248, 248, 1),
@@ -79,11 +89,11 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
       height: 130,
       alignment: Alignment.bottomCenter,
       width: YHSizeFit.screenWidth - 30,
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.only(left: 12),
             child: Text(
               'Total Assets',
@@ -92,22 +102,22 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(left: 12),
+            padding: const EdgeInsets.only(left: 12),
             child: Row(
               textBaseline: TextBaseline.ideographic,
               crossAxisAlignment: CrossAxisAlignment.baseline,
               children: [
                 Text(
-                  '88.432',
-                  style: TextStyle(
+                  balance?['currency'] ?? '0',
+                  style: const TextStyle(
                       color: Colors.black,
                       fontFamily: "Poppins-SemiBold",
                       fontSize: 26),
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 6,
                 ),
-                Text(
+                const Text(
                   'USD',
                   style: TextStyle(color: Colors.black, fontSize: 14),
                 )

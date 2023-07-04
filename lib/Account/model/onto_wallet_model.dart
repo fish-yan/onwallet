@@ -102,40 +102,46 @@ class ONTOWalletModel {
 
 ///每条链
 class ONTOChainModel {
-  String chaintype;
-  String erctype;
-  String chainID;
+  String? chain;
+  String? erc20type;
+  String? chainID;
+  String? address;
   ONTOChainModel({
-    required this.chaintype,
-    required this.erctype,
-    required this.chainID,
+    this.chain,
+    this.erc20type,
+    this.chainID,
+    this.address,
   });
 
   ONTOChainModel copyWith({
-    String? chaintype,
-    String? erctype,
+    String? chain,
+    String? erc20type,
     String? chainID,
+    String? address,
   }) {
     return ONTOChainModel(
-      chaintype: chaintype ?? this.chaintype,
-      erctype: erctype ?? this.erctype,
+      chain: chain ?? this.chain,
+      erc20type: erc20type ?? this.erc20type,
       chainID: chainID ?? this.chainID,
+      address: address ?? this.address,
     );
   }
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'chaintype': chaintype,
-      'erctype': erctype,
+      'chain': chain,
+      'erc20type': erc20type,
       'chainID': chainID,
+      'address': address,
     };
   }
 
   factory ONTOChainModel.fromMap(Map<String, dynamic> map) {
     return ONTOChainModel(
-      chaintype: map['chaintype'] as String,
-      erctype: map['erctype'] as String,
-      chainID: map['chainID'] as String,
+      chain: map['chain'] != null ? map['chain'] as String : null,
+      erc20type: map['erc20type'] != null ? map['erc20type'] as String : null,
+      chainID: map['chainID'] != null ? map['chainID'] as String : null,
+      address: map['address'] != null ? map['address'] as String : null,
     );
   }
 
@@ -145,18 +151,7 @@ class ONTOChainModel {
       ONTOChainModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
-  String toString() =>
-      'ONTOChainModel(chaintype: $chaintype, erctype: $erctype, chainID: $chainID)';
-
-  @override
-  bool operator ==(covariant ONTOChainModel other) {
-    if (identical(this, other)) return true;
-
-    return other.chaintype == chaintype &&
-        other.erctype == erctype &&
-        other.chainID == chainID;
+  String toString() {
+    return 'ONTOChainModel(chain: $chain, erc20type: $erc20type, chainID: $chainID, address: $address)';
   }
-
-  @override
-  int get hashCode => chaintype.hashCode ^ erctype.hashCode ^ chainID.hashCode;
 }

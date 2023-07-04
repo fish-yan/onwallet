@@ -6,7 +6,7 @@ import '../Account/onto_import_account_page.dart';
 
 ///用作模式切换
 const String themeCache = 'ONTOTheme';
-const String walletsCache = 'ONTOWalletCache1';
+const String walletsCache = 'ONTOWalletCache3';
 
 class AppRoute {
   static final routes = {

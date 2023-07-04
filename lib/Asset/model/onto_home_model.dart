@@ -4,7 +4,7 @@ import 'dart:convert';
 
 class ONTOHomeModel {
   Map<String, dynamic> all_balance;
-  List<Map<String, dynamic>> token_list;
+  List<ONTOTokenModel> token_list;
   List<Map<String, dynamic>> wallets;
   ONTOHomeModel({
     required this.all_balance,
@@ -14,7 +14,7 @@ class ONTOHomeModel {
 
   ONTOHomeModel copyWith({
     Map<String, dynamic>? all_balance,
-    List<Map<String, dynamic>>? token_list,
+    List<ONTOTokenModel>? token_list,
     List<Map<String, dynamic>>? wallets,
   }) {
     return ONTOHomeModel(
@@ -34,9 +34,18 @@ class ONTOHomeModel {
 
   factory ONTOHomeModel.fromMap(Map<String, dynamic> map) {
     // print("我的" + map['all_balance']);
+
+    List<Map<String, dynamic>> value =
+        List<Map<String, dynamic>>.from(map['token_list']);
+    List array = value.map(
+      (e) {
+        return ONTOTokenModel.fromMap(e);
+      },
+    ).toList();
+
     return ONTOHomeModel(
       all_balance: Map<String, dynamic>.from(map["all_balance"]),
-      token_list: List<Map<String, dynamic>>.from(map['token_list']),
+      token_list: List<ONTOTokenModel>.from(array),
       wallets: List<Map<String, dynamic>>.from(map['token_list']),
     );
   }

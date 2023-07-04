@@ -43,6 +43,7 @@ dependencies:
   bip32: ^2.0.0
   shared_preferences: ^2.1.2
   qr_flutter: ^4.1.0
+  event_bus: ^2.0.0
 
 
 dev_dependencies:

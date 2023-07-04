@@ -44,9 +44,12 @@ class ONTOEVMProvider {
       print(value.getInWei);
     });
 
-    final chain =
-        ONTOChainModel(chaintype: 'fantom', erctype: 'frc20', chainID: '250')
-            .toJson();
+    final chain = ONTOChainModel(
+            chain: 'fantom',
+            erc20type: 'frc20',
+            chainID: '250',
+            address: address.toString())
+        .toJson();
     List<String> chains = [chain];
     walletModel = ONTOWalletModel(
         walletName: userName,

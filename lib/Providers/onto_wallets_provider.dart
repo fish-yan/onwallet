@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
 import 'package:onto/Account/onto_wallets_manager.dart';
+import 'package:onto/Asset/model/onto_home_model.dart';
+import 'package:onto/Asset/onto_asset_net.dart';
 import 'package:onto/Cache/onto_cache.dart';
 import 'package:onto/Utils/onto_common.dart';
 import 'package:web3dart/web3dart.dart';
@@ -12,10 +14,15 @@ import 'package:web3dart/crypto.dart';
 
 class ONOTWalletsProvider extends ChangeNotifier {
   ONTOWalletModel? currentwallet;
+  ONTOHomeModel? homeModel;
 
   getCurrentWallet() {
-    currentwallet = ONTOWalletsaManger().currentwallet;
-    notifyListeners();
+    currentwallet = ONTOWalletsaManger().getActiveWallet();
+    if (currentwallet == null) {
+      notifyListeners();
+    } else {
+      getListData(currentwallet);
+    }
   }
 
   void addChain() {
@@ -40,9 +47,12 @@ class ONOTWalletsProvider extends ChangeNotifier {
     Wallet wallet = Wallet.createNew(credentials, password, Random());
     print('keystore: ${wallet.toJson()}');
 
-    final chain =
-        ONTOChainModel(chaintype: 'fantom', erctype: 'frc20', chainID: '250')
-            .toJson();
+    final chain = ONTOChainModel(
+            chain: 'fantom',
+            erc20type: 'frc20',
+            chainID: '250',
+            address: address.toString())
+        .toJson();
     List<String> chains = [chain];
     ONTOWalletModel walletModel = ONTOWalletModel(
         walletName: name,
@@ -52,7 +62,6 @@ class ONOTWalletsProvider extends ChangeNotifier {
         password: password,
         chains: chains);
 
-    currentwallet = walletModel;
     ONTOCache.getInstance()
         .setString('ONTOWalletActiveID', walletModel.activiteID);
 
@@ -62,6 +71,7 @@ class ONOTWalletsProvider extends ChangeNotifier {
       List<String> wallets = [walletModel.toJson()];
       ONTOCache.getInstance().setStringList(walletsCache, wallets);
       showToast('添加成功');
+      getCurrentWallet();
     } else {
       bool isexit = false;
       for (var element in exitsWallets) {
@@ -75,8 +85,18 @@ class ONOTWalletsProvider extends ChangeNotifier {
       if (!isexit) {
         exitsWallets.add(walletModel.toJson());
         ONTOCache.getInstance().setStringList(walletsCache, exitsWallets);
+        getCurrentWallet();
       }
     }
-    notifyListeners();
+  }
+
+  ///请求数据
+  getListData(ONTOWalletModel? walletmodel) {
+    if (walletmodel != null) {
+      ONTOAssetNet.getListData(walletmodel).then((value) {
+        homeModel = value;
+        notifyListeners();
+      });
+    }
   }
 }

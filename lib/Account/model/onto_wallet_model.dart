@@ -1,13 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-
 class ONTOWalletModel {
   String walletName;
   String evmAddress;
   String password;
   String keystore;
+  String privateKey;
   String mnemonic;
   List<String> chains;
   ONTOWalletModel({
@@ -15,6 +14,7 @@ class ONTOWalletModel {
     required this.evmAddress,
     required this.password,
     this.keystore = "",
+    this.privateKey = "",
     this.mnemonic = "",
     required this.chains,
   });
@@ -25,6 +25,7 @@ class ONTOWalletModel {
     String? evmAddress,
     String? password,
     String? keystore,
+    String? privateKey,
     String? mnemonic,
     List<String>? chains,
   }) {
@@ -33,6 +34,7 @@ class ONTOWalletModel {
       evmAddress: evmAddress ?? this.evmAddress,
       password: password ?? this.password,
       keystore: keystore ?? this.keystore,
+      privateKey: privateKey ?? this.privateKey,
       mnemonic: mnemonic ?? this.mnemonic,
       chains: chains ?? this.chains,
     );
@@ -45,6 +47,7 @@ class ONTOWalletModel {
       'password': password,
       'keystore': keystore,
       'mnemonic': mnemonic,
+      'privateKey': privateKey,
       'chains': chains,
     };
   }
@@ -57,6 +60,7 @@ class ONTOWalletModel {
         evmAddress: map['evmAddress'] as String,
         password: map['password'] as String,
         keystore: map['keystore'] as String,
+        privateKey: map['privateKey'] as String,
         mnemonic: map['mnemonic'] as String,
         chains: List<String>.from(
           (map['chains']),
@@ -71,28 +75,6 @@ class ONTOWalletModel {
   @override
   String toString() {
     return 'ONTOWalletModel(walletName: $walletName, evmAddress: $evmAddress, password: $password, keystore: $keystore, mnemonic: $mnemonic, chains: $chains)';
-  }
-
-  @override
-  bool operator ==(covariant ONTOWalletModel other) {
-    if (identical(this, other)) return true;
-
-    return other.walletName == walletName &&
-        other.evmAddress == evmAddress &&
-        other.password == password &&
-        other.keystore == keystore &&
-        other.mnemonic == mnemonic &&
-        listEquals(other.chains, chains);
-  }
-
-  @override
-  int get hashCode {
-    return walletName.hashCode ^
-        evmAddress.hashCode ^
-        password.hashCode ^
-        keystore.hashCode ^
-        mnemonic.hashCode ^
-        chains.hashCode;
   }
 
   String get activiteID {

@@ -1,0 +1,12 @@
+ [
+    {
+        "chainType": "fantom",
+        "chainId": 250,
+        "testNetchainId": 4002,
+        "rpcUrl": "https://rpc.ankr.com/fantom/",
+        "name": "Fantom",
+        "unit": "FTM",
+        "txExplorerUrl": "https://bscscan.com/tx/{tx}",
+        "addressExplorerUrl": "https://bscscan.com/address/{address}"
+    }
+]

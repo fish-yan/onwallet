@@ -1,13 +1,18 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
 import 'package:onto/Cache/onto_cache.dart';
 import 'package:onto/Utils/onto_common.dart';
 
 class ONTOWalletsaManger {
   List<ONTOWalletModel> wallets = [];
+  late List<Map<String, dynamic>> localChains;
   ONTOWalletModel? activeWallet;
   static ONTOWalletsaManger? _instance;
   ONTOWalletsaManger._internal() {
     _instance = this;
+    getLocalChains();
   }
   factory ONTOWalletsaManger() => _instance ?? ONTOWalletsaManger._internal();
 
@@ -34,6 +39,12 @@ class ONTOWalletsaManger {
       return activeWallet;
     }
     return null;
+  }
+
+  getLocalChains() async {
+    String jsonstring = await rootBundle.loadString("assets/chains.json");
+    final result = jsonDecode(jsonstring);
+    localChains = List<Map<String, dynamic>>.from(result);
   }
 
   // List<ONTOWalletModel>? getAllWallets() {

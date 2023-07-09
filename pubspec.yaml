@@ -44,6 +44,7 @@ dependencies:
   shared_preferences: ^2.1.2
   qr_flutter: ^4.1.0
   event_bus: ^2.0.0
+  common_utils: ^2.1.0
 
 
 dev_dependencies:
@@ -73,6 +74,8 @@ flutter:
     - assets/images/
     - assets/abi.json
     - assets/erc20.abi.json
+    - assets/chains.json
+
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

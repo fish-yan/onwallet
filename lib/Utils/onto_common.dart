@@ -10,13 +10,14 @@ import '../Account/onto_import_account_page.dart';
 
 ///用作模式切换
 const String themeCache = 'ONTOTheme';
-const String walletsCache = 'ONTOWalletCache3';
+const String walletsCache = 'ONTOWalletCache5';
 
 class AppRoute {
   static final routes = {
     ONTOTaBar.homePage: (ctx) => const ONTOTaBar(),
     ONTOImportAccountVC.accountRoute: (ctx) => const ONTOImportAccountVC(),
     ONTOAssetDetailPage.assetDetailPage: (ctx) => const ONTOAssetDetailPage(),
+    // ONTOTokenSendPage.tokensendPage: (ctx) => const ONTOTokenSendPage(),
   };
 }
 
@@ -43,4 +44,9 @@ Widget platformIndicator() {
       child: Platform.isIOS
           ? const CircularProgressIndicator()
           : const CupertinoActivityIndicator());
+}
+
+///获取route传递的参数
+T getArguments<T>(BuildContext context) {
+  return ModalRoute.of(context)?.settings.arguments as T;
 }

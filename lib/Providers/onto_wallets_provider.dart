@@ -58,6 +58,7 @@ class ONOTWalletsProvider extends ChangeNotifier {
         walletName: name,
         evmAddress: address.toString(),
         mnemonic: mnemonic,
+        privateKey: privateKey,
         keystore: wallet.toJson(),
         password: password,
         chains: chains);

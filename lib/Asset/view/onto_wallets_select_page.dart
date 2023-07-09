@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Account/onto_import_account_page.dart';
 import 'package:onto/Cache/onto_cache.dart';
 import 'package:onto/Custom/onto_btn.dart';
 import 'package:onto/Custom/onto_extension.dart';
@@ -74,7 +75,12 @@ class _ONTOSelectWalletPageState extends State<ONTOSelectWalletPage> {
                 "添加钱包",
                 enable: true,
                 onPressed: () {
-                  print('添加钱包');
+                  Navigator.pop(context);
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) {
+                        return const ONTOImportAccountVC();
+                      },
+                      fullscreenDialog: true));
                 },
               ),
             ),

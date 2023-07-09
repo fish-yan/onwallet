@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:onto/Cache/onto_cache.dart';
 import 'package:onto/Custom/onto_btn.dart';
 import 'package:onto/Providers/onto_wallets_provider.dart';
@@ -8,6 +9,8 @@ import 'package:onto/Utils/yh_sizeFit.dart';
 import 'package:provider/provider.dart';
 
 import 'Utils/onto_common.dart';
+
+GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() {
   runApp(MultiProvider(
@@ -49,6 +52,8 @@ class _MyAppState extends State<MyApp> {
           themeMode: value.getThemeModel(),
           routes: AppRoute.routes,
           home: const ONTOTaBar(),
+          navigatorKey: navigatorKey,
+          builder: FToastBuilder(),
         );
       },
     );

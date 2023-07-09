@@ -145,8 +145,9 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
                     return const ONTOImportAccountVC();
                   },
                   fullscreenDialog: true));
+            } else {
+              _showReceiveSheet(context, wallets);
             }
-            _showReceiveSheet(context, wallets);
           },
           child: const CircleAvatar(
             radius: 20,

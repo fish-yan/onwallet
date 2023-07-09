@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Asset/model/onto_home_model.dart';
+import 'package:onto/Asset/onto_token_send_page.dart';
 import 'package:onto/Asset/view/onto_receive_page.dart';
 import 'package:onto/Custom/onto_btn.dart';
 import 'package:onto/Utils/onto_color.dart';
@@ -58,16 +59,21 @@ class ONTOAssetDetailPage extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 _sendBtn('发送', () {
-                                  print('发送');
+                                  // Navigator.of(context).pushNamed(
+                                  //     ONTOTokenSendPage.tokensendPage,
+                                  //     arguments: tokenModel);
+
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                    builder: (context) {
+                                      return ONTOTokenSendPage(
+                                          tokenModel: tokenModel);
+                                    },
+                                  ));
                                 }),
                                 const SizedBox(
                                   width: 20,
                                 ),
                                 _sendBtn('接收', () {
-                                  print('接收');
-                                  // Scaffold.of(context).showBottomSheet(
-                                  //     (context) => _buildBottomSheet());
-
                                   _showReceiveSheet(context, tokenModel);
                                 }),
                               ],

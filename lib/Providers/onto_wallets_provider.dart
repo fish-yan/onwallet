@@ -33,19 +33,16 @@ class ONOTWalletsProvider extends ChangeNotifier {
   void importMnemonicWallet(String mnemonic, String name, String password) {
     ///what behave scatter round just zone bike antique lab seek suspect tilt
     /// choice cousin pink square cloud love tank unfair industry state more front
-    mnemonic =
-        'choice cousin pink square cloud love tank unfair industry state more front';
+    // mnemonic =
+    //     'choice cousin pink square cloud love tank unfair industry state more front';
     String seed = bip39.mnemonicToSeedHex(mnemonic);
-    print('seed====    $seed');
     var root = bip32.BIP32.fromSeed(hexToBytes(seed));
     var child = root.derivePath("m/44'/60'/0'/0/0");
     String privateKey = '0x${bytesToHex(child.privateKey!.toList())}';
-    print('私钥: $privateKey');
     EthPrivateKey credentials = EthPrivateKey.fromHex(privateKey);
     EthereumAddress address = credentials.address;
     print('地址: $address');
     Wallet wallet = Wallet.createNew(credentials, password, Random());
-    print('keystore: ${wallet.toJson()}');
 
     final chain = ONTOChainModel(
             chain: 'fantom',
@@ -88,6 +85,11 @@ class ONOTWalletsProvider extends ChangeNotifier {
         getCurrentWallet();
       }
     }
+  }
+
+  void createWallet(String name, String password) {
+    String mnemonic = bip39.generateMnemonic();
+    importMnemonicWallet(mnemonic, name, password);
   }
 
   ///请求数据

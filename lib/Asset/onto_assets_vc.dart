@@ -27,6 +27,7 @@ class _ONTOAssetVCState extends State<ONTOAssetVC>
   bool get wantKeepAlive => true;
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     print('开始build');
     if (widget.name == 'NFT') {
       return const Center(

@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:common_utils/common_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:onto/Asset/model/onto_home_model.dart';
 import 'package:onto/Custom/onto_btn.dart';
@@ -8,7 +9,9 @@ import 'package:onto/Custom/onto_extension.dart';
 import 'package:onto/Net/onto_fee_net.dart';
 import 'package:onto/Providers/onto_evm_tools.dart';
 import 'package:onto/Utils/onto_common.dart';
+import 'package:onto/Utils/onto_loading.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'package:onto/main.dart';
 
 // ignore: must_be_immutable
 class ONTOTokenSendPage extends StatefulWidget {
@@ -28,10 +31,13 @@ class _ONTOTokenSendPageState extends State<ONTOTokenSendPage> {
   String amount = '';
   String gas = '';
   String currency = '';
+  late FToast fToast;
 
   @override
   void initState() {
     super.initState();
+    fToast = FToast();
+    fToast.init(navigatorKey.currentContext!);
     ONTOFeeClient.getFeeWithChainType(chainType: widget.tokenModel.token_type)
         .then((value) {
       final fee = value.average;
@@ -184,13 +190,30 @@ class _ONTOTokenSendPageState extends State<ONTOTokenSendPage> {
   }
 
   _ensureTranscation(ONTOTokenModel tokenModel) {
+    fToast.showToast(
+      child: const ONTOLoding(),
+      toastDuration: const Duration(minutes: 10),
+      gravity: ToastGravity.CENTER,
+      positionedToastBuilder: (context, child) {
+        return Positioned(
+          child: child,
+        );
+      },
+    );
+
+    // Future.delayed(const Duration(seconds: 10), () {
+    //   fToast.removeCustomToast();
+    // });
+
     ONTOEVMTools.sendCoin(
             chain: tokenModel.token_type,
             value: amount,
             fromAddress: '',
             toAddress: address)
         .then((value) {
-      print(value);
+      if (value.isNotEmpty) {
+        fToast.removeCustomToast();
+      }
     });
   }
 }

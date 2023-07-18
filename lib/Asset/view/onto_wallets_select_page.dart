@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Account/onto_creat_account_page.dart';
 import 'package:onto/Account/onto_import_account_page.dart';
 import 'package:onto/Cache/onto_cache.dart';
 import 'package:onto/Custom/onto_btn.dart';
@@ -72,13 +73,30 @@ class _ONTOSelectWalletPageState extends State<ONTOSelectWalletPage> {
               width: YHSizeFit.screenWidth - 50,
               height: 48,
               child: ONTOBtn(
-                "添加钱包",
+                "导入钱包",
                 enable: true,
                 onPressed: () {
                   Navigator.pop(context);
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (context) {
                         return const ONTOImportAccountVC();
+                      },
+                      fullscreenDialog: true));
+                },
+              ),
+            ),
+            12.ph,
+            SizedBox(
+              width: YHSizeFit.screenWidth - 50,
+              height: 48,
+              child: ONTOBtn(
+                "创建钱包",
+                enable: true,
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) {
+                        return const ONTOCreatAccount();
                       },
                       fullscreenDialog: true));
                 },

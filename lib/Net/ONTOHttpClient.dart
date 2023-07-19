@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:onto/Utils/onto_common.dart';
 
 class ONTOHttpClient {
   late Dio _dio;
@@ -66,15 +67,17 @@ class ONTOHttpClient {
 
   ///请求响应内容处理
   T? _handleResponse<T>(Response response) {
+    final data = response.data as Map<String, dynamic>;
     if (response.statusCode == 200) {
-      final data = response.data as Map<String, dynamic>;
       ONTONetResponse res = ONTONetResponse(
           action: data["action"],
           error: data["error"],
           Desc: data["Desc"],
           Result: data["Result"]);
       return res.Result as T;
-    } else {}
+    } else {
+      showToast(data["Desc"]);
+    }
     return null;
   }
 }

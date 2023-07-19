@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
 import 'package:onto/Account/onto_import_account_page.dart';
+import 'package:onto/Chain/onto_add_chain_page.dart';
 import 'package:onto/Providers/onto_wallets_manager.dart';
 import 'package:onto/Asset/model/onto_home_model.dart';
 import 'package:onto/Providers/onto_wallets_provider.dart';
@@ -83,40 +84,58 @@ class _ONTOAssetPageVC extends State<ONTOAssetPageVC>
       height: 130,
       alignment: Alignment.bottomCenter,
       width: YHSizeFit.screenWidth - 30,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Stack(
         children: [
-          const Padding(
-            padding: EdgeInsets.only(left: 12),
-            child: Text(
-              'Total Assets',
-              style:
-                  TextStyle(color: Color.fromRGBO(0, 0, 0, 0.3), fontSize: 14),
-            ),
+          Positioned(
+            top: 40,
+            right: 20,
+            child: IconButton(
+                onPressed: () {
+                  print('添加币种');
+                  Navigator.of(context)
+                      .pushNamed(ONTOAddChainPage.addChainRoute);
+                },
+                icon: const Icon(
+                  Icons.add_alert,
+                  size: 30,
+                )),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 12),
-            child: Row(
-              textBaseline: TextBaseline.ideographic,
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              children: [
-                Text(
-                  balance?['currency'] ?? '0',
-                  style: const TextStyle(
-                      color: Colors.black,
-                      fontFamily: "Poppins-SemiBold",
-                      fontSize: 26),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(left: 12),
+                child: Text(
+                  'Total Assets',
+                  style: TextStyle(
+                      color: Color.fromRGBO(0, 0, 0, 0.3), fontSize: 14),
                 ),
-                const SizedBox(
-                  width: 6,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 12),
+                child: Row(
+                  textBaseline: TextBaseline.ideographic,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  children: [
+                    Text(
+                      balance?['currency'] ?? '0',
+                      style: const TextStyle(
+                          color: Colors.black,
+                          fontFamily: "Poppins-SemiBold",
+                          fontSize: 26),
+                    ),
+                    const SizedBox(
+                      width: 6,
+                    ),
+                    const Text(
+                      'USD',
+                      style: TextStyle(color: Colors.black, fontSize: 14),
+                    )
+                  ],
                 ),
-                const Text(
-                  'USD',
-                  style: TextStyle(color: Colors.black, fontSize: 14),
-                )
-              ],
-            ),
+              )
+            ],
           )
         ],
       ),

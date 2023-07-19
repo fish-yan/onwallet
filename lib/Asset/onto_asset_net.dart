@@ -1,14 +1,23 @@
-import 'dart:convert';
-
+import 'package:common_utils/common_utils.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
 import 'package:onto/Asset/model/onto_home_model.dart';
 import 'package:onto/Net/ONTOHttpClient.dart';
+import 'package:onto/Providers/onto_cache_manager.dart';
 
 class ONTOAssetNet {
   static Future<ONTOHomeModel?> getListData(ONTOWalletModel model) async {
-    List<String> chains = model.chains;
-    List<Map<String, dynamic>> addressList = chains.map((e) {
-      return json.decode(e) as Map<String, dynamic>;
+    List<ONTOChainModel>? chains =
+        ONTOCacheManager.getChainListFromWalletId(model.activiteID);
+    if (ObjectUtil.isEmptyList(chains)) {
+      return null;
+    }
+
+    var addressList = chains!.map((e) {
+      if (ObjectUtil.isEmptyString(e.address)) {
+        e.address = model.evmAddress;
+      }
+      e.address = model.evmAddress;
+      return {'address': e.address!, 'chain': e.chain!, "cancel_token": []};
     }).toList();
 
     // List<Map<String, dynamic>> addressList = [

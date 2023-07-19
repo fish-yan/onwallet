@@ -1,11 +1,46 @@
- [
+[
     {
         "chainType": "fantom",
+        "ERCType": "frc20",
         "chainId": 250,
         "testNetchainId": 4002,
         "rpcUrl": "https://rpc.ankr.com/fantom/",
         "name": "Fantom",
         "unit": "FTM",
+        "txExplorerUrl": "https://bscscan.com/tx/{tx}",
+        "addressExplorerUrl": "https://bscscan.com/address/{address}"
+    },
+
+    {
+        "chainType": "kava",
+        "ERCType": "karc20",
+        "chainId": 2222,
+        "testNetchainId": 2221,
+        "rpcUrl": "https://evm.kava.io",
+        "name": "KAVA",
+        "unit": "KAVA",
+        "txExplorerUrl": "https://bscscan.com/tx/{tx}",
+        "addressExplorerUrl": "https://bscscan.com/address/{address}"
+    },
+    {
+        "chainType": "bitgert",
+        "ERCType": "bgrc20",
+        "chainId": 32520,
+        "testNetchainId": 64668,
+        "rpcUrl": "https://mainnet-rpc.brisescan.com/",
+        "name": "Bitgert",
+        "unit": "Brise",
+        "txExplorerUrl": "https://bscscan.com/tx/{tx}",
+        "addressExplorerUrl": "https://bscscan.com/address/{address}"
+    },
+    {
+        "chainType": "cronos",
+        "ERCType": "crrc20",
+        "chainId": 25,
+        "testNetchainId": 338,
+        "rpcUrl": "https://evm.cronos.org",
+        "name": "Cronos",
+        "unit": "CRO",
         "txExplorerUrl": "https://bscscan.com/tx/{tx}",
         "addressExplorerUrl": "https://bscscan.com/address/{address}"
     }

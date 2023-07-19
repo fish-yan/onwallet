@@ -8,7 +8,6 @@ class ONTOWalletModel {
   String keystore;
   String privateKey;
   String mnemonic;
-  List<String> chains;
   ONTOWalletModel({
     required this.walletName,
     required this.evmAddress,
@@ -16,7 +15,6 @@ class ONTOWalletModel {
     this.keystore = "",
     this.privateKey = "",
     this.mnemonic = "",
-    required this.chains,
   });
 
   ONTOWalletModel copyWith({
@@ -27,7 +25,6 @@ class ONTOWalletModel {
     String? keystore,
     String? privateKey,
     String? mnemonic,
-    List<String>? chains,
   }) {
     return ONTOWalletModel(
       walletName: walletName ?? this.walletName,
@@ -36,7 +33,6 @@ class ONTOWalletModel {
       keystore: keystore ?? this.keystore,
       privateKey: privateKey ?? this.privateKey,
       mnemonic: mnemonic ?? this.mnemonic,
-      chains: chains ?? this.chains,
     );
   }
 
@@ -48,7 +44,6 @@ class ONTOWalletModel {
       'keystore': keystore,
       'mnemonic': mnemonic,
       'privateKey': privateKey,
-      'chains': chains,
     };
   }
 
@@ -61,10 +56,7 @@ class ONTOWalletModel {
         password: map['password'] as String,
         keystore: map['keystore'] as String,
         privateKey: map['privateKey'] as String,
-        mnemonic: map['mnemonic'] as String,
-        chains: List<String>.from(
-          (map['chains']),
-        ));
+        mnemonic: map['mnemonic'] as String);
   }
 
   String toJson() => json.encode(toMap());
@@ -74,7 +66,7 @@ class ONTOWalletModel {
 
   @override
   String toString() {
-    return 'ONTOWalletModel(walletName: $walletName, evmAddress: $evmAddress, password: $password, keystore: $keystore, mnemonic: $mnemonic, chains: $chains)';
+    return 'ONTOWalletModel(walletName: $walletName, evmAddress: $evmAddress, password: $password, keystore: $keystore, mnemonic: $mnemonic)';
   }
 
   String get activiteID {

@@ -71,4 +71,38 @@ class ONTOCacheManager {
     }
     return exist;
   }
+
+  ///添加EVMchain
+  static addEVMChain(Map<String, dynamic> chain) {
+    List<ONTOChainModel>? chainList =
+        getChainListFromWalletId(ONTOWalletsaManger().activeWallet!.activiteID);
+
+    if (ObjectUtil.isEmptyList(chainList)) {
+      return;
+    }
+
+    bool exist = false;
+    for (var element in chainList!) {
+      if (element.chain == chain["chainType"]) {
+        exist = true;
+        return;
+      }
+    }
+
+    if (exist) {
+      return;
+    }
+
+    final chainString = ONTOChainModel(
+            address: "",
+            chain: chain["chainType"],
+            chainID: chain["chainId"].toString(),
+            erc20type: chain["ERCType"])
+        .toJson();
+    List<String>? chainListString = ONTOCache.getInstance()
+        .getStringList(ONTOWalletsaManger().activeWallet!.activiteID);
+    chainListString!.add(chainString);
+    ONTOCache.getInstance().setStringList(
+        ONTOWalletsaManger().activeWallet!.activiteID, chainListString);
+  }
 }

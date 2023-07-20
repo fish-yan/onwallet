@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
+import 'package:onto/Cache/onto_cache_manager.dart';
 import 'package:onto/Providers/onto_wallets_manager.dart';
 import 'package:onto/Asset/model/onto_home_model.dart';
 import 'package:onto/Asset/onto_asset_net.dart';
@@ -19,9 +20,16 @@ class ONOTWalletsProvider extends ChangeNotifier {
     }
   }
 
-  void addChain() {
-    print('添加链');
-    // notifyListeners();
+  ///添加链
+  void addChain(
+      List<Map<String, dynamic>> chainList, VoidCallback successBlock) {
+    for (var element in chainList) {
+      if (element["status"] == true) {
+        ONTOCacheManager.addEVMChain(element);
+      }
+    }
+    successBlock();
+    getListData(currentwallet);
   }
 
   ///导入钱包

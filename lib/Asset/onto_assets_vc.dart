@@ -105,7 +105,13 @@ class _buildListTitle extends StatelessWidget {
       ),
       subtitle: Text(r"$" + tokenModel.currency_price),
       trailing: Column(
-        children: [Text(tokenModel.amount), Text(r"$" + tokenModel.currency)],
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            tokenModel.amount,
+          ),
+          Text(r"$" + tokenModel.currency)
+        ],
       ),
     );
   }

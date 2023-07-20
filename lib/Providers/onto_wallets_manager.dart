@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:onto/Account/model/onto_wallet_model.dart';
 import 'package:onto/Cache/onto_cache.dart';
-import 'package:onto/Providers/onto_cache_manager.dart';
+import 'package:onto/Cache/onto_cache_manager.dart';
 import 'package:onto/Utils/onto_common.dart';
 import 'package:bip39/bip39.dart' as bip39;
 import 'package:bip32/bip32.dart' as bip32;

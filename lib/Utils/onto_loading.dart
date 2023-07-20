@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:onto/Custom/onto_extension.dart';
 import 'package:onto/Utils/onto_common.dart';
+import 'package:onto/main.dart';
 
 class ONTOLoding extends StatelessWidget {
   const ONTOLoding({super.key});
@@ -18,5 +20,26 @@ class ONTOLoding extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+///展示自定义loading
+class ONTOShowLoading {
+  final fToast = FToast().init(navigatorKey.currentContext!);
+  show() {
+    fToast.showToast(
+      child: const ONTOLoding(),
+      toastDuration: const Duration(minutes: 10),
+      gravity: ToastGravity.CENTER,
+      positionedToastBuilder: (context, child) {
+        return Positioned(
+          child: child,
+        );
+      },
+    );
+  }
+
+  removeLoaing() {
+    fToast.removeCustomToast();
   }
 }

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:onto/Custom/onto_btn.dart';
-import 'package:onto/Providers/onto_cache_manager.dart';
+import 'package:onto/Cache/onto_cache_manager.dart';
 import 'package:onto/Providers/onto_wallets_manager.dart';
+import 'package:onto/Providers/onto_wallets_provider.dart';
 import 'package:onto/Utils/onto_common.dart';
+import 'package:onto/Utils/onto_loading.dart';
 import 'package:onto/Utils/yh_sizeFit.dart';
+import 'package:provider/provider.dart';
 
 class ONTOAddChainPage extends StatefulWidget {
   static const addChainRoute = "addChainRoute";
@@ -16,6 +19,7 @@ class ONTOAddChainPage extends StatefulWidget {
 class _ONTOAddChainPageState extends State<ONTOAddChainPage> {
   bool isFavator = false;
   List<Map<String, dynamic>> chainList = [];
+
   @override
   void initState() {
     super.initState();
@@ -25,6 +29,7 @@ class _ONTOAddChainPageState extends State<ONTOAddChainPage> {
     for (var element in value) {
       Map<String, dynamic> data = Map.from(element);
       data["status"] = ONTOCacheManager.checkExist(data["chainType"]);
+      data["addordelete"] = false;
       chainList.add(data);
     }
   }
@@ -80,11 +85,19 @@ class _ONTOAddChainPageState extends State<ONTOAddChainPage> {
           child: SizedBox(
         width: YHSizeFit.screenWidth - 40,
         height: 48,
-        child: ONTOBtn(
-          'Add Chains',
-          enable: true,
-          onPressed: () {
-            Navigator.of(context).pop();
+        child: Consumer<ONOTWalletsProvider>(
+          builder: (context, value, child) {
+            return ONTOBtn(
+              'Add Chains',
+              enable: true,
+              onPressed: () {
+                ONTOShowLoading().show();
+                value.addChain(chainList, () {
+                  ONTOShowLoading().removeLoaing();
+                  Navigator.of(context).pop();
+                });
+              },
+            );
           },
         ),
       )),
